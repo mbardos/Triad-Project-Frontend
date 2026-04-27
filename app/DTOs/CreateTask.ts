@@ -3,6 +3,6 @@ export interface CreateTask {
   description: string | null;
   projectId: number | null;
   state: string;
-  createdUserId: string;
-  editedUserId: string | null;
+  createdUserName: string;
+  editedUserName: string | null;
 }
