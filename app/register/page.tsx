@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import RegisterInput from "./Components/RegisterInput"
+import RegisterButton from "./Components/RegisterButton"
 
 export default function Login() {
     const [email, setEmail] = useState<string>("");
@@ -20,6 +22,10 @@ export default function Login() {
 
     const handleLoginClick = () => {
         router.push('/login/');
+    }
+
+    const handleRegisterClick = () => {
+
     }
 
     const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -72,55 +78,14 @@ export default function Login() {
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100">
             <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
-                <h1 className="text-3xl font-bold mb-8 text-center text-gray-900">Login</h1>
+                <h1 className="text-3xl font-bold mb-8 text-center text-gray-900">Register</h1>
                 <form onSubmit={handleSubmit} className="space-y-6">
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="email">Email:</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={email}
-                            onChange={handleChange}
-                            className="w-full border border-black px-3 py-2 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="password">Password:</label>
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            value={password}
-                            onChange={handleChange}
-                            className="w-full border border-black px-3 py-2 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                        />
-                    </div>
-                    <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="confirmPassword">Password:</label>
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            value={confirmPassword}
-                            onChange={handleChange}
-                            className="w-full border border-black px-3 py-2 rounded-md focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                        />
-                    </div>
+                    <RegisterInput inputType="Email" inputValue={email} onChange={handleChange} />
+                    <RegisterInput inputType="Password" inputValue={password} onChange={handleChange} />
+                    <RegisterInput inputType="confirmPassword" inputValue={confirmPassword} onChange={handleChange} />
                     <div className="flex flex-col gap-4">
-                        <button 
-                            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-                            type="submit"
-                        >
-                            Register
-                        </button>
-                        <button 
-                            className="w-full bg-gray-600 hover:bg-gray-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors"
-                            type="button"
-                            onClick={handleLoginClick}
-                        >
-                            Login
-                        </button>
+                        <RegisterButton buttonType="Register" onLoginClick={handleRegisterClick} />
+                        <RegisterButton buttonType="Login" onLoginClick={handleLoginClick} />
                     </div>
                 </form>
                 {error && <p className="mt-4 text-sm text-red-600 text-center">{error}</p>}

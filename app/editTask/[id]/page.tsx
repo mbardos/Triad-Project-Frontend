@@ -6,8 +6,12 @@ import { text } from 'stream/consumers';
 import { Task } from '@/app/DTOs/Task';
 import { Project } from '@/app/DTOs/Project';
 import { useRouter } from 'next/navigation';
-import AuthorizeView from '@/app/Components/AuthroizeView';
-
+import AuthorizeView from '@/app/Shared/AuthroizeView';
+import BoardLink from '@/app/Shared/Links/BoardLink';
+import TaskNameInput from '@/app/Shared/TaskFormComponents/TaskNameInput';
+import TaskDescriptionInput from '@/app/Shared/TaskFormComponents/TaskDescriptionInput';
+import TaskStateSelector from '@/app/Shared/TaskFormComponents/TaskStateSelector';
+import TaskProjectSelector from '@/app/Shared/TaskFormComponents/TaskProjectSelector';
 
 
 export default function EditTaskPage() {
@@ -279,14 +283,7 @@ export default function EditTaskPage() {
     return (
     <AuthorizeView>
         <div className="min-h-screen bg-gray-100">
-        <div className="p-6">
-            <button
-            onClick={() => router.push('/board')}
-            className="mb-6 text-indigo-600 hover:text-indigo-800 hover:underline font-semibold text-sm"
-            >
-            ← Back to Board
-            </button>
-        </div>
+        <BoardLink />
         <div className="flex items-center justify-center min-h-screen" style={{marginTop: '-100px'}}>
             <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
               <h1 className="text-2xl font-bold mb-6 text-center">Edit Task</h1>
@@ -302,77 +299,12 @@ export default function EditTaskPage() {
                         ) : errorLoading ? (
                         <p className="text-sm text-red-600">Error: {errorLoading}</p>
                       ) : (
-                      <select
-                      value={selectedProject}
-                      onChange={handleProjectChange}
-                      className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                      >
-                        <option key="empty" value="">Select a project</option>
-                        {availableProjects.map((project) => (
-                        <option key={project.id} value={project.id}>
-                        {project.name}
-                        </option>
-                        ))}
-                      </select>
+                      <TaskProjectSelector projectValue={selectedProject} availableProjects={availableProjects} onChange={handleProjectChange}/>
                     )}
-                <p className="text-sm text-gray-700" style={{ marginTop: '8px' }}>
-                    Selected Project: <span className="font-semibold text-gray-900">{selectedProject ? availableProjects.find(p => p.id === Number(selectedProject))?.name || 'None' : 'None'}</span>
-                </p>
                 </div>
-                <div style={{ fontSize: '18px', marginTop: '15px' }}>
-                  <p className="text-sm text-gray-700">
-                    Task Name:
-                  </p>
-                  <input 
-                    type="text" 
-                    value={title}
-                    onChange={handleTitleChange}
-                    placeholder="*Required*"
-                    className="blank-input"
-                    style={{
-                    border: '1px solid gray',
-                    width: '100%',
-                    padding: '0.5rem',
-                    textAlign: 'left',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                    }}
-                  />
-                  <p className="text-sm text-gray-600">
-                    Your answer: <span className="font-semibold">{title}</span>
-                  </p>
-                </div>
-                <div style={{ fontSize: '18px', marginTop: '15px' }}>
-                  <p className="text-sm text-gray-700">
-                    Task State:
-                  </p>
-                  <select
-                    value={selectedStateOption}
-                    onChange={handleStateChange}
-                    className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                  >
-                    <option key="empty" value="">Select a state</option>
-                      {stateOption.map((state) => (
-                        <option key={state.value} value={state.value}>
-                        {state.label}
-                        </option>
-                    ))}
-                  </select>
-                <p className="text-sm text-gray-600" style={{ marginTop: '8px' }}>
-                    Selected State: <span className="font-semibold">{selectedStateOption ? stateOption.find(s => s.value === selectedStateOption)?.label || 'None' : 'None'}</span>
-                </p>
-                </div>
-                <section style={{ marginTop: '15px' }}>
-                <p className="text-sm text-gray-700">
-                    Description:
-                </p>
-                <textarea 
-                    value={description} 
-                    onChange={handleDescriptionChange} 
-                    className="border p-2 w-full"
-                />
-                <p>Character count: {description.length}</p>
-                </section>
+                <TaskNameInput inputValue={title} onChange={handleTitleChange} />
+                <TaskStateSelector stateValue={selectedStateOption} availableStates={stateOption} onChange={handleStateChange}/>
+                <TaskDescriptionInput descValue={description} onChange={handleDescriptionChange} />
             </div>
             <div>
                 {taskError && (

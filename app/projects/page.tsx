@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Project } from '@/app/DTOs/Project';
-import AuthorizeView from '../Components/AuthroizeView';
+import AuthorizeView from '../Shared/AuthroizeView';
 
 export default function ProjectsPage() {
   const router = useRouter();

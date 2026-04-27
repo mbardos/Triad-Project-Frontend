@@ -4,7 +4,10 @@ import { useState, useEffect } from 'react';
 import { Project } from '@/app/DTOs/Project';
 import { useParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
-import AuthorizeView from '@/app/Components/AuthroizeView';
+import AuthorizeView from '@/app/Shared/AuthroizeView';
+import ProjectsPageLink from './Components/ProjectsPageLink';
+import ProjectNameInput from '../../Shared/ProjectFormComponents/ProjectNameInput';
+import ProjectDescriptionInput from '../../Shared/ProjectFormComponents/ProjectDescriptionInput';
  
 export default function EditProjectPage() {
   const router = useRouter();
@@ -54,11 +57,16 @@ export default function EditProjectPage() {
         
         console.log(`Fetching project details for project ID: ${projectId} from endpoint: ${apiEndpoint}${projectId}`);
 
-        const response = await fetch(`${apiEndpoint}${projectId}`);
+        const response = await fetch(`${apiEndpoint}${projectId}`, 
+            {credentials: 'include',
+            method: 'GET'});
+
         const project = await response.json();
+
         setTitle(project.name);
         setDescription(project.description);
         setCreatedByUserName(project.createdUserName);
+
         setOriginalTitle(project.name);
         setOriginalDescription(project.description);
         } 
@@ -133,6 +141,7 @@ export default function EditProjectPage() {
   
         const response = await fetch(apiEndpoint, {
           method: 'PUT',
+          credentials: 'include',
           headers: {
             'Content-Type': 'application/json',
           },
@@ -185,52 +194,13 @@ export default function EditProjectPage() {
   return (
     <AuthorizeView>
       <div className="min-h-screen bg-gray-100">
-        <div className="p-6">
-            <button
-            onClick={() => router.push('/projects')}
-            className="mb-6 text-indigo-600 hover:text-indigo-800 hover:underline font-semibold text-sm"
-            >
-            ← Back to Projects Page
-            </button>
-        </div>
+        <ProjectsPageLink />
         <div className="flex items-center justify-center min-h-screen" style={{marginTop: '-100px'}}>
           <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
             <h1 className="text-2xl font-bold mb-6 text-center">Edit Project</h1>
             <div>
-                <div style={{ fontSize: '18px' }}>
-                <p className="text-sm text-gray-700">
-                    Project Name:
-                </p>
-                <input 
-                    type="text" 
-                    value={title}
-                    onChange={handleTitleChange}
-                    placeholder="*Required*"
-                    className="blank-input"
-                    style={{
-                    border: '1px solid gray',
-                    width: '100%',
-                    padding: '0.5rem',
-                    textAlign: 'left',
-                    outline: 'none',
-                    boxSizing: 'border-box',
-                    }}
-                />
-                <p className="text-sm text-gray-600">
-                    Your answer: <span className="font-semibold">{title}</span>
-                </p>
-                </div>
-                <section style={{ marginTop: '15px' }}>
-                <p className="text-sm text-gray-700">
-                    Description:
-                </p>
-                <textarea 
-                    value={description} 
-                    onChange={handleDescriptionChange} 
-                    className="border p-2 w-full"
-                />
-                <p>Character count: {description.length}</p>
-                </section>
+                <ProjectNameInput inputValue={title} onChange={handleTitleChange} />
+                <ProjectDescriptionInput descValue={description} onChange={handleDescriptionChange}/>
             </div>
             <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
                 <div>

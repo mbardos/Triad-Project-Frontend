@@ -4,8 +4,10 @@ import { useEffect, useState } from 'react';
 import { Project } from '../DTOs/Project';
 import { Task } from '../DTOs/Task';
 import { BoardColumn } from './Components/BoardColumn';
-import LogoutLink from '../Components/LogoutLink'
-import AuthorizeView from '../Components/AuthroizeView';
+import LogoutLink from '../Shared/Links/LogoutLink'
+import AuthorizeView from '../Shared/AuthroizeView';
+import ViewProjectsLink from './Components/ViewProjectsLink';
+import CreateLink from './Components/CreateLink';
 
 export default function BoardPage() {
   const [filterProjectName, setFilterProjectName] = useState('');
@@ -262,22 +264,10 @@ export default function BoardPage() {
             </div>
             <h1 className="text-3xl font-bold text-gray-900">Project Board</h1>
             
-            <a
-              href="/create"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors"
-            >
-              + Create
-            </a>
+            <CreateLink />
           </div>
 
-          <div className="mb-1">
-            <a
-              href="/projects"
-              className="text-indigo-600 hover:text-indigo-800 hover:underline font-semibold text-sm mb-4 inline-block"
-            >
-              View All Projects
-            </a>
-          </div>
+          <ViewProjectsLink />
 
           <div className="mb-6">
             <label htmlFor="projectFilter" className="block text-sm font-medium text-gray-700 mb-2">
